@@ -1,0 +1,205 @@
+<div class="row">
+    <!-- Estado del Sistema -->
+    <div class="col-12 mb-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title mb-1">
+                            <i class="fas fa-wifi me-2"></i>Estado del Sistema
+                        </h5>
+                        <p class="text-muted mb-0">Dispositivo ESP32_TRANSPORT_01</p>
+                    </div>
+                    <div class="text-end">
+                        <span id="systemStatus" class="badge bg-success fs-6">
+                            <i class="fas fa-check-circle me-1"></i>Online
+                        </span>
+                        <br>
+                        <small id="lastActivity" class="text-muted">Última actividad: --</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Métricas del día -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary bg-gradient rounded-circle p-3">
+                            <i class="fas fa-users text-white"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="small text-muted">Usuarios Hoy</div>
+                        <div class="h4 mb-0" id="usersToday"><%= stats.usersToday %></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <div class="bg-success bg-gradient rounded-circle p-3">
+                            <i class="fas fa-credit-card text-white"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="small text-muted">Transacciones</div>
+                        <div class="h4 mb-0" id="transactionsToday"><%= stats.transactionsToday %></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <div class="bg-info bg-gradient rounded-circle p-3">
+                            <i class="fas fa-dollar-sign text-white"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="small text-muted">Ingresos Hoy</div>
+                        <div class="h4 mb-0" id="revenueToday">$<%= stats.revenueToday.toFixed(2) %></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <div class="bg-warning bg-gradient rounded-circle p-3">
+                            <i class="fas fa-exclamation-triangle text-white"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <div class="small text-muted">Alertas Activas</div>
+                        <div class="h4 mb-0" id="activeAlerts"><%= stats.activeAlerts %></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Estado del dispositivo -->
+    <div class="col-lg-4 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-transparent border-0">
+                <h6 class="mb-0">
+                    <i class="fas fa-microchip me-2"></i>Estado del Dispositivo
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Sensor de Proximidad</span>
+                        <span id="proximityStatus" class="badge bg-secondary">Esperando</span>
+                    </div>
+                    <div class="small text-muted">
+                        Distancia: <span id="currentDistance">-- cm</span>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Usuario Presente</span>
+                        <span id="userPresent" class="badge bg-secondary">No</span>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Sistema de Cobro</span>
+                        <span id="paymentSystem" class="badge bg-success">Activo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actividad reciente -->
+    <div class="col-lg-8 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">
+                    <i class="fas fa-history me-2"></i>Actividad Reciente
+                </h6>
+                <button class="btn btn-sm btn-outline-primary" id="refreshActivity">
+                    <i class="fas fa-sync-alt me-1"></i>Actualizar
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Hora</th>
+                                <th>Evento</th>
+                                <th>Usuario</th>
+                                <th>Monto</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentActivity">
+                            <% if (stats.recentTransactions.length > 0) { %>
+                                <% stats.recentTransactions.forEach(function(transaction) { %>
+                                    <tr>
+                                        <td><%= new Date(transaction.timestamp).toLocaleTimeString() %></td>
+                                        <td>Transacción RFID</td>
+                                        <td><%= transaction.userName %></td>
+                                        <td>$<%= transaction.amount.toFixed(2) %></td>
+                                        <td>
+                                            <span class="badge bg-<%= transaction.status === 'approved' ? 'success' : 'danger' %>">
+                                                <%= transaction.status === 'approved' ? 'Aprobada' : 'Rechazada' %>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">
+                                        No hay actividad reciente
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast para notificaciones -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="transactionToast" class="toast" role="alert">
+        <div class="toast-header">
+            <i class="fas fa-credit-card text-primary me-2"></i>
+            <strong class="me-auto">Nueva Transacción</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body" id="transactionToastBody">
+            <!-- Contenido dinámico -->
+        </div>
+    </div>
+</div>
+
+<script src="/js/dashboard-page.js"></script>
